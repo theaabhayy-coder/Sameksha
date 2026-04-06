@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sameksha ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow: hidden;
+  color: white;
+}
+
+.container {
+  margin-top: 120px;
+}
+
+h1, h2, p {
+  animation: fadeIn 1s ease-in-out;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  position: absolute;
+  background: #555;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-900px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="title">Hey Sameksha ❤️</h1>
+  <p id="subtitle">I made something for you…</p>
+  <button onclick="start()">Start 💖</button>
+</div>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let questions = [
+"Are you still angry with me? 🥺",
+"But do you miss me even a little? 💭",
+"Did I make a mistake? 😔",
+"Do I still matter to you? ❤️",
+"Do you remember our moments? 😊",
+"Do you trust me a little? 🤞",
+"Do you feel something for me? 💖",
+"Do you really love me? ❤️"
+];
+
+let i = 0;
+
+function start() {
+  document.getElementById("music").play();
+  nextQuestion();
+}
+
+function nextQuestion() {
+  if (i < questions.length) {
+    document.body.innerHTML = `
+      <div class="container">
+        <h2 id="q">${questions[i]}</h2>
+        <button id="yes" onclick="yesClick()">YES ❤️</button>
+        <button id="no" onmouseover="moveNo()">NO 💔</button>
+      </div>
+    `;
+    i++;
+  } else {
+    showFinal();
+  }
+}
+
+function moveNo() {
+  let btn = document.getElementById("no");
+  let x = Math.random() * (window.innerWidth - 100);
+  let y = Math.random() * (window.innerHeight - 100);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+function yesClick() {
+  nextQuestion();
+}
+
+function typeWriter(text, i, fnCallback) {
+  if (i < text.length) {
+    document.getElementById("finalText").innerHTML += text.charAt(i);
+    setTimeout(function() {
+      typeWriter(text, i + 1, fnCallback)
+    }, 40);
+  }
+}
+
+function showFinal() {
+  document.body.innerHTML = `
+    <div class="container">
+      <h1>🌹</h1>
+      <h2 id="finalText"></h2>
+      <h3 style="margin-top:20px;">❤️ From Abhay to Sameksha ❤️</h3>
+    </div>
+  `;
+
+  let message = "I’m really sorry Sameksha… I may not be perfect, but my feelings are real. I’ll prove it with my actions, not just words. I love you ❤️";
+  typeWriter(message, 0);
+
+  // Floating hearts
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = "100%";
+    document.body.appendChild(heart);
+
+    setTimeout(() => { heart.remove(); }, 6000);
+  }, 250);
+}
+</script>
+
+</body>
+</html>
